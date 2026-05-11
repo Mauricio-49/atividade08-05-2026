@@ -1,0 +1,26 @@
+{
+  "name": "atividade",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.16.0",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.5.1",
+    "mongoose": "^9.6.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Edufreire240/atividade.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Edufreire240/atividade/issues"
+  },
+  "homepage": "https://github.com/Edufreire240/atividade#readme",
+  "description": ""
+}
