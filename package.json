@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/server.js"
   },
   "keywords": [],
   "author": "",
@@ -16,11 +17,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Edufreire240/atividade.git"
+    "url": "git+https://github.com/Mauricio-49/atividade.git"
   },
   "bugs": {
-    "url": "https://github.com/Edufreire240/atividade/issues"
+    "url": "https://github.com/Mauricio-49/atividade/issues"
   },
-  "homepage": "https://github.com/Edufreire240/atividade#readme",
+  "homepage": "https://github.com/Mauricio-49/atividade#readme",
+  
   "description": ""
 }

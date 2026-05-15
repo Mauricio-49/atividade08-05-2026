@@ -1,21 +1,23 @@
 const express = require('express');
+const rateLimit = require("express-rate-limit");
 
+const limiter = require('./config/rateLimiter');
 const connectDatabase = require('./config/database');
-const limiter = require("./config/rateLimiter");
 const Pessoa = require('./models/pessoa');
 
 const app = express();
 const PORT = 3000;
+
+
+
 app.use(limiter);
 
 app.use(express.json());
 
-// Rota principal
 app.get('/', (req, res) => {
   res.json({ mensagem: 'API REST em Node.js com Express.' });
 });
 
-// Buscar todas as pessoas
 app.get('/pessoas', async (req, res) => {
   try {
     const pessoas = await Pessoa.find();
@@ -28,22 +30,99 @@ app.get('/pessoas', async (req, res) => {
   }
 });
 
-// Criar nova pessoa (adicionei porque sua API precisa disso)
+
 app.post('/pessoas', async (req, res) => {
   try {
-    const novaPessoa = new Pessoa(req.body);
-    const pessoaSalva = await novaPessoa.save();
+    const { nome, curso } = req.body;
 
-    res.status(201).json(pessoaSalva);
+    if (!nome || !curso) {
+      return res.status(400).json({
+        mensagem: 'Os campos nome e curso sao obrigatorios.',
+      });
+    }
+
+    const novaPessoa = await Pessoa.create({ nome, curso});
+
+    res.status(201).json(novaPessoa);
   } catch (error) {
-    res.status(400).json({
+    res.status(500).json({
       mensagem: 'Erro ao cadastrar pessoa.',
       erro: error.message,
     });
   }
 });
 
-// Inicializar servidor
+
+app.put('/pessoas', async (req, res) => {
+  try {
+
+    const { _id, nome, curso } = req.body;
+
+    if (!_id || !nome || !curso) {
+      return res.status(400).json({
+        mensagem: 'Os campos _id, nome e RA sao obrigatorios.',
+      });
+    }
+
+    const pessoa = await Pessoa.findById(_id);
+
+    if (!pessoa) {
+      return res.status(404).json({
+        mensagem: 'Pessoa nao encontrada.',
+      });
+    }
+
+    pessoa.nome = nome;
+    pessoa.curso = curso;
+
+    await pessoa.save();
+
+    res.status(200).json(pessoa);
+
+  } catch (error) {
+    res.status(500).json({
+      mensagem: 'Erro ao atualizar pessoa.',
+      erro: error.message,
+    });
+  }
+});
+
+
+
+app.delete('/pessoas', async (req, res) => {
+  try {
+
+    const { _id } = req.body;
+
+    if (!_id) {
+      return res.status(400).json({
+        mensagem: 'O campo _id é obrigatorio.',
+      });
+    }
+
+    const pessoa = await Pessoa.findById(_id);
+
+    if (!pessoa) {
+      return res.status(404).json({
+        mensagem: 'Pessoa nao encontrada.',
+      });
+    }
+
+    await pessoa.deleteOne();
+
+    res.status(200).json({
+      mensagem: 'Pessoa removida com sucesso.',
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      mensagem: 'Erro ao remover pessoa.',
+      erro: error.message,
+    });
+  }
+});
+
+
 async function startServer() {
   try {
     await connectDatabase();
